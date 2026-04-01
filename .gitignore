@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.env
+venv/
+
+# Data files (optional, if you don’t want to commit user/task data)
+data/users.json
+data/tasks.json
+data/sessions.json
+
+# IDE
+.vscode/
