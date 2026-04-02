@@ -3,12 +3,12 @@
 A simple Flask REST API that demonstrates authentication and CRUD operations with per-user task management.
 ___
 ### Features
+* 🔐 JWT-based Authentication (Register, Login, Logout)
+* 📝 Task CRUD (Create, Read, Update, Delete)
+* 👤 User-specific task isolation
+* ⚠️ Error handling (invalid token, expired token, duplicate users)
+* 💾 File-based storage (JSON)
 
-* User registration and login with JWT tokens
-* Passoword hashing for security
-* CRUD operations for tasks, restricted to the logged-in user
-* Session management - tokens can be invalidated on logout
-* JSON files for storage
 ___
 ### Project Structure
 
@@ -46,10 +46,10 @@ mkdir -p data
 cp data_sample/* data/
 
 # run server
-python app.py
+python3 app.py
 ```
 
-Server runs on `http://127.0.0.1:5000`
+Server runs on `http://127.0.0.1:8000`
 
 ---
 ### API Endpoints
@@ -66,93 +66,62 @@ Server runs on `http://127.0.0.1:5000`
 `Authorization: Bearer <JWT_TOKEN>`
 
 
-#### Tasks (require auth)
+#### Tasks (Protected)
 
 | Endpoint              | Method            | Description                       |
 | --------------------- | ----------------- | --------------------------------- |
-| `/tasks/`             | POST              | Create a new task                 |
-| `/tasks`              | GET               | Get all tasks for logged-in user  |
-| `/tasks/<id>`         | PUT               | Update a task by ID               |
-| `/tasks/<id>`         | DELETE            | Delete a task by ID               |
+| `/tasks/`             | POST              | Create task                 |
+| `/tasks`              | GET               | Get all user tasks  |
+| `/tasks/<id>`         | PUT               | Update task               |
+| `/tasks/<id>`         | DELETE            | Delete task               |
 
 ___
 
 ### How it works
 
-1. Copy sample data to `data/` -> app has demo user/tasks
 1. Register -> user saved in `users.json`
 2. Login-> JWT issued and stored in `sessions.json`
 3. Use JWT in header for task CRUD -> only tasks of logged-in user accessible
-4. Logout -> removes token, blocking further access
+4. Logout -> invalidates token
 
-**Task IDs** increment per user; new tasks get the next avialble ID.
+**Note:**
+* Task IDs are **user-specific**
+* Each user starts task IDs from `1`
 
 ---
+### API Demo
+#### ✅ Full Flow (cURL)
 
-### Testing
+![cURL full flow](screenshots/cURL_API.png)
 
-Use **Postman** or **cURL**:
+#### ⚠️ Error Handling
 
-1. Register
-   ```
-   POST /auth/register
-   {
-        "username": "John",
-        "password": "Jhn@6032"
-   }
-   ```
-2. Login
-   ```
-   POST /auth/login
-   {
-        "username": "John",
-        "password": "Jhn@6032"
-   }
-   ```
-   Response:
-    ```
-    {
-        "token": "<JWT_TOKEN>"
-    }
-    ```
-3. Create task
-   ```
-   POST /tasks/
-   Headers: Authorization: Bearer <JWT_TOKEN>
-   {
-        "title": "Plan for a trip"
-   }
-   ```
-4. Get task
-   ```
-   GET /tasks/
-   Headers: Authorization: Bearer <JWT_TOKEN>
-   ```
-5. Update task
-   ```
-   PUT /tasks/<ID>
-   Headers: Authorization: Bearer <JWT_TOKEN>
-   {
-        "title": "Plan for a trip with friends"
-   }
-   ```
-6. Delete task
-   ```
-   DELETE /tasks/<ID>
-   Headers: Authorization: Bearer <JWT_TOKEN>
-   ```
-7. Logout
-   ```
-   POST /auth/login
-   Headers: Authorization: Bearer <JWT_TOKEN>
-   ```
+![cURL error handling](screenshots/cURL_error.png)
 
+Examples:
+* Invalid token
+* Expired token
+* Duplicate user
+
+#### 🧰 Postman Example
+
+![Postman example](screenshots/create_task.png)
+
+cURL demonstrates low-level API interaction, while Postman provides a visual testing interface
+___
+### 🧪 Manual Testing (cURL)
+
+Example:
+
+```
+curl -X POST http://localhost:8000/auth/login -H "Content-Type: application/json" -d '{"username": "John", "password": "Jhn@6032"}'
+```
 ___
 
 ### Dependencies
 
 * Flask
 * PyJWT
-* bcrypy
+* bcrypt
 * python-dotenv
 ___

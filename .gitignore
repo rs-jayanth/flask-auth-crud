@@ -10,3 +10,6 @@ data/sessions.json
 
 # IDE
 .vscode/
+
+
+.DS_Store
