@@ -1,13 +1,13 @@
 # Flask Task Manager with JWT Authentication
 
-A simple Flask REST API that demonstrates authentication and CRUD operations with per-user task management.
+A Flask REST API demonstrating JWT-based authentication, user-specific task management, and CRUD operations.
 ___
 ### Features
 * 🔐 JWT-based Authentication (Register, Login, Logout)
-* 📝 Task CRUD (Create, Read, Update, Delete)
 * 👤 User-specific task isolation
-* ⚠️ Error handling (invalid token, expired token, duplicate users)
-* 💾 File-based storage (JSON)
+* 📝 Task CRUD operations
+* ⚠️ Error handling (invalid and expired tokens, duplicate users)
+* 💾 JSON-based file storage
 
 ___
 ### Project Structure
@@ -21,8 +21,8 @@ flask-auth-crud/
 |-- utils/
 |   |-- auth_middleware.py
 |   |-- storage.py
-|-- data/                           #real data (ignored by git)
-|-- data_sample/                    #sample data
+|-- data/                           # Real data (ignored by git)
+|-- data_sample/                    # Sample data
 |   |-- sessions.json
 |   |-- tasks.json
 |   |-- users.json
@@ -41,7 +41,7 @@ venv\Scripts\activate      # Windows
 # install dependencies
 pip install -r requirements.txt
 
-# copy sample data
+# Initialize sample data
 mkdir -p data
 cp data_sample/* data/
 
@@ -79,10 +79,10 @@ ___
 
 ### How it works
 
-1. Register -> user saved in `users.json`
-2. Login-> JWT issued and stored in `sessions.json`
-3. Use JWT in header for task CRUD -> only tasks of logged-in user accessible
-4. Logout -> invalidates token
+1. Register -> Users saved in `users.json`
+2. Login -> JWT issued and stored in `sessions.json`
+3. Authenticated requests → Users can only access their own tasks
+4. Logout -> JWT invalidated
 
 **Note:**
 * Task IDs are **user-specific**
